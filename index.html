@@ -300,7 +300,7 @@
     </div>
     
     <br>
-    <button class="save-the-date-btn" onclick="revealContent()">¡Haz clic aquí para ver el Save The Date!</button>
+    <button class="save-the-date-btn" type="button" onclick="revealContent()">¡Haz clic aquí para ver el Save The Date!</button>
 
     <!-- REPRODUCTOR DE VIDEO LOCAL VERTICAL -->
     <div id="videoContainer" class="video-wrapper">
@@ -388,3 +388,73 @@
   </footer>
 
   <!-- SCRIPT INTERACTIVO Y CRONÓMETRO -->
+  <script>
+    (function () {
+      const weddingDate = new Date("2027-05-29T18:00:00-06:00").getTime();
+
+      function revealContent() {
+        const videoWrapper = document.getElementById("videoContainer");
+        const countdownSection = document.getElementById("countdownSection");
+        const videoElement = document.getElementById("weddingVideo");
+        if (!videoWrapper || !countdownSection) return;
+
+        const isOpen = videoWrapper.style.display === "block";
+        if (isOpen) {
+          videoWrapper.style.display = "none";
+          countdownSection.style.display = "none";
+          if (videoElement) videoElement.pause();
+        } else {
+          videoWrapper.style.display = "block";
+          countdownSection.style.display = "block";
+          if (videoElement) {
+            videoElement.play().catch(function () {});
+          }
+        }
+      }
+
+      window.revealContent = revealContent;
+
+      function pad(n) {
+        return n < 10 ? "0" + n : String(n);
+      }
+
+      function updateCountdown() {
+        const daysEl = document.getElementById("days");
+        const hoursEl = document.getElementById("hours");
+        const minutesEl = document.getElementById("minutes");
+        const secondsEl = document.getElementById("seconds");
+        if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+        const distance = weddingDate - Date.now();
+        if (distance <= 0) {
+          daysEl.textContent = "00";
+          hoursEl.textContent = "00";
+          minutesEl.textContent = "00";
+          secondsEl.textContent = "00";
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((distance / (1000 * 60)) % 60);
+        const seconds = Math.floor((distance / 1000) % 60);
+
+        daysEl.textContent = pad(days);
+        hoursEl.textContent = pad(hours);
+        minutesEl.textContent = pad(minutes);
+        secondsEl.textContent = pad(seconds);
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const btn = document.querySelector(".save-the-date-btn");
+        if (btn) {
+          btn.removeAttribute("onclick");
+          btn.addEventListener("click", revealContent);
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+      });
+    })();
+  </script>
+</body>
+</html>
