@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nuestra Boda | Jovis & Davis </title>
   
-  <!-- Tipografía elegante desde oogle Fonts -->
+  <!-- Tipografía elegante desde Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <style>
     /* RESET & ESTILOS BASE */
@@ -100,6 +100,32 @@
       margin: 0 auto 30px auto;
     }
 
+    /* ETIQUETA / NOTA DE APARTA LA FECHA */
+    .save-date-badge {
+      display: inline-block;
+      background-color: rgba(197, 160, 89, 0.12);
+      border: 1px solid rgba(197, 160, 89, 0.5);
+      color: #0b1b3d;
+      padding: 12px 24px;
+      border-radius: 8px;
+      margin: 15px auto 20px auto;
+      max-width: 550px;
+    }
+    .save-date-badge span {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #0b1b3d;
+      letter-spacing: 1px;
+    }
+    .save-date-badge small {
+      display: block;
+      font-size: 0.85rem;
+      color: #4a5568;
+      margin-top: 4px;
+    }
+
     /* SECCIÓN SAVE THE DATE Y BOTÓN */
     .save-the-date-btn {
       display: inline-block;
@@ -114,7 +140,7 @@
       cursor: pointer;
       transition: all 0.3s ease;
       box-shadow: 0 4px 15px rgba(11, 27, 61, 0.2);
-      margin-top: 20px;
+      margin-top: 10px;
     }
     .save-the-date-btn:hover {
       background-color: #c5a059;
@@ -126,7 +152,7 @@
     .video-wrapper {
       display: none;
       margin: 30px auto 0 auto;
-      max-width: 360px; /* Tamaño optimizado para videos verticales */
+      max-width: 360px;
       width: 100%;
       border-radius: 16px;
       overflow: hidden;
@@ -187,18 +213,44 @@
       margin-top: 5px;
     }
 
+    /* TARJETA DE UBICACIÓN DESTACADA (OAXTEPEC) */
+    .location-highlight {
+      background: linear-gradient(135deg, #0b1b3d 0%, #142c61 100%);
+      color: #ffffff;
+      padding: 25px 20px;
+      border-radius: 12px;
+      margin: 25px 0;
+      border: 1px solid #c5a059;
+      box-shadow: 0 6px 20px rgba(11, 27, 61, 0.12);
+    }
+    .location-highlight .loc-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #c5a059;
+      margin-bottom: 6px;
+    }
+    .location-highlight .loc-place {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+    .location-highlight .loc-note {
+      font-size: 0.85rem;
+      color: #e0e6ed;
+      margin-top: 6px;
+      font-style: italic;
+    }
+
     /* SECCIÓN PRÓXIMAMENTE */
     .next-steps {
-      margin-top: 60px;
-      padding: 30px;
-      background-color: #ffffff;
-      border-radius: 12px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-    }
-    .next-steps p {
-      color: #4a5568;
-      font-size: 0.95rem;
+      background: #ffffff;
+      padding: 35px 25px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      border: 1px solid #f0f0f0;
     }
 
     /* PIE DE PÁGINA */
@@ -236,14 +288,23 @@
   <section id="save-the-date" class="container">
     <h2 class="section-title">Save The Date</h2>
     <div class="divider"></div>
-    <p>Guarda la fecha para acompañarnos en el día más importante de nuestras vidas.</p>
     
+    <p style="font-size: 1.05rem; color: #333; margin-bottom: 10px;">
+      ¡Nos casamos! Por ahora solo queremos pedirte que <strong>apartes la fecha</strong> para acompañarnos en el día más importante de nuestras vidas.
+    </p>
+
+    <!-- NOTA ACLARATORIA DE SAVE THE DATE -->
+    <div class="save-date-badge">
+      <span>📅 29 de Mayo de 2027</span>
+      <small>Este es únicamente nuestro <em>Save the Date</em> oficial. ¡La invitación formal llegará más adelante!</small>
+    </div>
+    
+    <br>
     <button class="save-the-date-btn" onclick="revealContent()">¡Haz clic aquí para ver el Save The Date!</button>
 
     <!-- REPRODUCTOR DE VIDEO LOCAL VERTICAL -->
     <div id="videoContainer" class="video-wrapper">
       <video id="weddingVideo" controls playsinline preload="metadata">
-        <!-- Reemplaza 'video.mp4' con el nombre EXACTO de tu archivo (ej. save-the-date.mp4) -->
         <source src="save-the-date.mp4" type="video/mp4">
         Tu navegador no soporta la reproducción de video.
       </video>
@@ -275,101 +336,55 @@
     </div>
   </section>
 
-  <!-- SECCIÓN PRÓXIMAMENTE -->
-<section id="proximamente" class="container" style="max-width: 600px; margin: 0 auto; padding: 40px 20px; text-align: center; font-family: sans-serif;">
-  <div class="next-steps" style="background: #ffffff; padding: 35px 25px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border: 1px solid #f0f0f0;">
-    
-    <h3 style="color: #0b1b3d; font-size: 1.6rem; font-family: 'Playfair Display', Georgia, serif; margin-bottom: 12px; font-weight: 600;">
-      Más detalles muy pronto ✨
-    </h3>
+  <!-- SECCIÓN PRÓXIMAMENTE Y UBICACIÓN -->
+  <section id="proximamente" class="container" style="max-width: 650px; margin: 0 auto 60px auto; padding: 20px;">
+    <div class="next-steps">
+      
+      <h3 style="color: #0b1b3d; font-size: 1.9rem; margin-bottom: 12px; font-weight: 600;">
+        Más detalles muy pronto ✨
+      </h3>
 
-    <p style="color: #555; font-size: 1rem; line-height: 1.6; margin-bottom: 8px;">
-      Estamos preparando cada detalle de nuestro gran día con mucho amor e ilusión.
-    </p>
+      <p style="color: #555; font-size: 1rem; line-height: 1.6; margin-bottom: 15px;">
+        Estamos preparando cada rincón de nuestra celebración con mucho amor e ilusión.
+      </p>
 
-    <p style="color: #555; font-size: 0.95rem; line-height: 1.6; margin-bottom: 24px;">
-      Muy pronto compartiremos aquí todo lo que necesitas saber para acompañarnos en este momento tan especial:
-    </p>
+      <!-- TARJETA BONITA DE UBICACIÓN: OAXTEPEC -->
+      <div class="location-highlight">
+        <div class="loc-label">📍 Destino de la celebración</div>
+        <div class="loc-place">Oaxtepec, Morelos</div>
+        <div class="loc-note">Pronto te compartiremos la ubicación exacta del jardín y sugerencias de hospedaje</div>
+      </div>
 
-    <!-- Bloque de lista centrado pero con texto alineado a la izquierda -->
-    <ul style="list-style: none; padding: 0; margin: 0 auto 28px auto; display: inline-block; text-align: left; line-height: 2.2; color: #333; font-size: 0.95rem;">
-      <li style="display: flex; align-items: center; gap: 10px;">
-        <span style="font-size: 1.1rem;">🤍</span> Nuestra invitación
-      </li>
-      <li style="display: flex; align-items: center; gap: 10px;">
-        <span style="font-size: 1.1rem;">🎁</span> Mesa de regalos
-      </li>
-      <li style="display: flex; align-items: center; gap: 10px;">
-        <span style="font-size: 1.1rem;">📍</span> Ubicación y detalles del evento
-      </li>
-      <li style="display: flex; align-items: center; gap: 10px;">
-        <span style="font-size: 1.1rem;">💌</span> Confirmación de asistencia
-      </li>
-      <li style="display: flex; align-items: center; gap: 10px;">
-        <span style="font-size: 1.1rem;">✨</span> Y toda la información importante de nuestra boda
-      </li>
-    </ul>
+      <p style="color: #555; font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px;">
+        Más adelante encontrarás aquí todo lo necesario para celebrar juntos:
+      </p>
 
-    <p style="color: #0b1b3d; font-weight: 600; font-size: 1.05rem; margin-top: 10px;">
-      ¡Estamos muy emocionados de compartir este día contigo!
-    </p>
+      <!-- Bloque de lista centrado pero con texto alineado a la izquierda -->
+      <ul style="list-style: none; padding: 0; margin: 0 auto 28px auto; display: inline-block; text-align: left; line-height: 2.2; color: #333; font-size: 0.95rem;">
+        <li style="display: flex; align-items: center; gap: 10px;">
+          <span style="font-size: 1.1rem;">🤍</span> Nuestra invitación formal
+        </li>
+        <li style="display: flex; align-items: center; gap: 10px;">
+          <span style="font-size: 1.1rem;">🗺️</span> Mapa del lugar y horarios
+        </li>
+        <li style="display: flex; align-items: center; gap: 10px;">
+          <span style="font-size: 1.1rem;">🎁</span> Mesa de regalos
+        </li>
+        <li style="display: flex; align-items: center; gap: 10px;">
+          <span style="font-size: 1.1rem;">💌</span> Confirmación de asistencia
+        </li>
+      </ul>
 
-  </div>
-</section>
+      <p style="color: #0b1b3d; font-weight: 600; font-size: 1.05rem; margin-top: 10px;">
+        ¡Prepara las maletas, nos vemos en Oaxtepec!
+      </p>
+
+    </div>
+  </section>
 
   <!-- FOOTER -->
   <footer>
-    <p>Con cariño, Davis & Jovis ❤️ | 2027</p>
+    <p>Con cariño, Jovis & Davis ❤️ | Oaxtepec 2027</p>
   </footer>
 
   <!-- SCRIPT INTERACTIVO Y CRONÓMETRO -->
-  <script>
-    // DESPLEGAR VIDEO Y CRONÓMETRO
-    function revealContent() {
-      const videoWrapper = document.getElementById('videoContainer');
-      const countdownSection = document.getElementById('countdownSection');
-      const videoElement = document.getElementById('weddingVideo');
-      
-      if (videoWrapper.style.display === 'block') {
-        videoWrapper.style.display = 'none';
-        countdownSection.style.display = 'none';
-        videoElement.pause();
-      } else {
-        videoWrapper.style.display = 'block';
-        countdownSection.style.display = 'block';
-      }
-    }
-
-    // CRONÓMETRO CUENTA REGRESIVA
-    const weddingDate = new Date("May 29, 2027 18:00:00").getTime();
-
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const distance = weddingDate - now;
-
-      if (distance < 0) {
-        document.getElementById("days").innerText = "00";
-        document.getElementById("hours").innerText = "00";
-        document.getElementById("minutes").innerText = "00";
-        document.getElementById("seconds").innerText = "00";
-        return;
-      }
-
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-      document.getElementById("days").innerText = days < 10 ? "0" + days : days;
-      document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
-      document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
-      document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
-    }
-
-    setInterval(updateCountdown, 1000);
-    updateCountdown();
-  </script>
-</body>
-</html>
-
-
